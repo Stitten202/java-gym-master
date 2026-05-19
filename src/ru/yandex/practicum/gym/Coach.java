@@ -3,13 +3,9 @@ package ru.yandex.practicum.gym;
 import java.util.Objects;
 
 public class Coach {
-
-    //фамилия
-    private String surname;
-    //имя
-    private String name;
-    //отчество
-    private String middleName;
+    private final String surname;
+    private final String name;
+    private final String middleName;
 
     public Coach(String surname, String name, String middleName) {
         this.surname = surname;
@@ -22,7 +18,9 @@ public class Coach {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Coach coach = (Coach) o;
-        return Objects.equals(surname, coach.surname) && Objects.equals(name, coach.name) && Objects.equals(middleName, coach.middleName);
+        return Objects.equals(surname, coach.surname) &&
+                Objects.equals(name, coach.name) &&
+                Objects.equals(middleName, coach.middleName);
     }
 
     @Override
@@ -30,15 +28,13 @@ public class Coach {
         return Objects.hash(surname, name, middleName);
     }
 
-    public String getSurname() {
-        return surname;
-    }
+    public String getSurname() { return surname; }
+    public String getName() { return name; }
+    public String getMiddleName() { return middleName; }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getMiddleName() {
-        return middleName;
+    @Override
+    public String toString() {
+        return String.format("%s %s %s", surname, name, middleName);
     }
 }
+
