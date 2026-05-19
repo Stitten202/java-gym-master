@@ -1,5 +1,7 @@
 package ru.yandex.practicum.gym;
 
+import java.time.DayOfWeek;
+
 public class TrainingSession {
 
     //группа
@@ -32,5 +34,9 @@ public class TrainingSession {
 
     public TimeOfDay getTimeOfDay() {
         return timeOfDay;
+    }
+
+    public int getDuration() {
+        return group.getDuration();
     }
 }
